@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container" id="admin-settings-container">
+    <div class="top-header" style="background: #1e293b;">
+      <div style="display:flex; align-items:center; gap: 16px;">
+        <div class="header-title">Admin Dashboard</div>
+      </div>
+    </div>
+    
+    <div class="content-body" style="background: #f1f5f9;">
+      <div class="admin-ui-card">
+        <h3 class="admin-heading">Payment Configuration</h3>
+        
+        <div class="form-group">
+          <label>Merchant UPI ID</label>
+          <input type="text" id="admin-upi-id" class="admin-input" placeholder="e.g. merchant@upi">
+        </div>
+        
+        <div class="form-group">
+          <label>QR Code Image</label>
+          <div class="upload-area" onclick="document.getElementById('admin-qr-file').click()">
+             <div class="upload-icon">📁</div>
+             <p>Tap to Upload QR Code</p>
+             <input type="file" id="admin-qr-file" accept="image/*" style="display:none;">
+          </div>
+          <div class="preview-wrapper">
+              <img id="qr-preview" src="" alt="Preview">
+          </div>
+        </div>
+
+        <button type="button" class="action-btn solid-green-btn" onclick="saveSettings()" style="margin-top: 16px; box-shadow: 0 4px 12px rgba(0,201,123,0.3);">✔ Save Configuration</button>
+        <p id="save-success" class="success-text hidden">Updated Successfully!</p>
+      </div>
+      
+      <p style="text-align: center; margin-top: 20px;">
+        <a href="index.html" style="color: #64748b; font-size: 14px; text-decoration: none; font-weight: 500;">View Payment Page</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
